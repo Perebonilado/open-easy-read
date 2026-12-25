@@ -1,0 +1,12 @@
+Photosynthesis
+
+Photosynthesis is the anabolic process by which autotrophic organisms utilise radiant energy, trapped by chlorophyll, to synthesise glucose from carbon dioxide and water, with the concomitant liberation of oxygen as a by-product.
+
+Factors affecting the rate of photosynthesis
+- Light intensity: the rate rises proportionately with light intensity until a saturation point is attained.
+- Carbon dioxide concentration: atmospheric carbon dioxide, at approximately 0.04%, is frequently the limiting factor.
+- Temperature: the enzymes involved are denatured above roughly 40 degrees Celsius.
+---
+Testing a leaf for starch
+
+The leaf is immersed in boiling water for 1 minute to destroy the protoplasm, then warmed in ethanol over a water bath to extract the chlorophyll. On the addition of iodine solution, a blue-black colouration denotes the presence of starch.
