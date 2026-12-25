@@ -39,7 +39,7 @@ export class EasyRead {
     this.store = options.store ?? new MemoryStore();
     this.concurrency = Math.max(1, options.concurrency ?? 4);
     this.maxAttempts = Math.max(1, options.maxAttempts ?? 3);
-    this.staleAfterMs = options.staleAfterMs ?? 3 * 60_000;
+    this.staleAfterMs = options.staleAfterMs ?? 15 * 60_000;
   }
 
   /** Simplifies every page that is not done yet, then returns all of them in order. */

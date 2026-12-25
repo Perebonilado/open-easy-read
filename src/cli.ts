@@ -13,6 +13,7 @@ const HELP = `Usage: easy-read <file.pdf|file.txt> [options]
   --language <name>            Default: English
   --audience <level>           primary, secondary or university. Default: secondary
   --start <page>               The page to do first. Default: 1
+  --at-once <number>           Pages done at the same time. Default: 4, or 1 for a local model
   --out <file.html>            Save as a web page. Without it, the text is printed.
 `;
 
@@ -41,6 +42,7 @@ async function main() {
       language: { type: 'string', default: 'English' },
       audience: { type: 'string', default: 'secondary' },
       start: { type: 'string', default: '1' },
+      'at-once': { type: 'string' },
       out: { type: 'string' },
       help: { type: 'boolean', short: 'h' },
     },
@@ -54,7 +56,10 @@ async function main() {
   if (!sources.some((page) => page.trim())) throw new Error('No text found. Scanned pages need OCR first.');
   if (model.name === 'offline') console.error('Offline mode: sentences are split, nothing is simplified.');
 
-  const pages = await new EasyRead({ model }).simplify(file, sources, {
+  // A model on your own computer usually answers one page at a time.
+  const local = /\/\/(localhost|127\.0\.0\.1|\[::1\])/.test(process.env.OPENAI_BASE_URL ?? '') && values.model!.startsWith('openai:');
+  const concurrency = Number(values['at-once']) || (local ? 1 : 4);
+  const pages = await new EasyRead({ model, concurrency }).simplify(file, sources, {
     language: values.language,
     audience: values.audience as Audience,
     startAt: Number(values.start) || 1,

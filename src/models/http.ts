@@ -1,11 +1,11 @@
 import type { TextModel } from '../types.js';
 
-async function post(url: string, headers: Record<string, string>, body: unknown): Promise<any> {
+async function post(url: string, headers: Record<string, string>, body: unknown, timeoutMs: number): Promise<any> {
   const response = await fetch(url, {
     method: 'POST',
     headers: { 'content-type': 'application/json', ...headers },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(120_000),
+    signal: AbortSignal.timeout(timeoutMs),
   });
   // The status is enough to act on. The body can repeat the student's page, so it is not logged.
   if (!response.ok) throw new Error(`The model answered with status ${response.status}.`);
@@ -16,6 +16,8 @@ export interface AnthropicOptions {
   apiKey: string;
   model: string;
   maxTokens?: number;
+  /** Default: 2 minutes. */
+  timeoutMs?: number;
 }
 
 export class AnthropicModel implements TextModel {
@@ -34,6 +36,7 @@ export class AnthropicModel implements TextModel {
         system,
         messages: [{ role: 'user', content: user }],
       },
+      this.options.timeoutMs ?? 120_000,
     );
     return (data.content ?? []).map((part: { text?: string }) => part.text ?? '').join('');
   }
@@ -44,6 +47,8 @@ export interface OpenAICompatibleOptions {
   baseUrl: string;
   model: string;
   apiKey?: string;
+  /** Default: 10 minutes, because a model on an ordinary computer can be slow. */
+  timeoutMs?: number;
 }
 
 /** Works with any service that speaks the OpenAI chat format, including local ones. */
@@ -64,6 +69,7 @@ export class OpenAICompatibleModel implements TextModel {
           { role: 'user', content: user },
         ],
       },
+      this.options.timeoutMs ?? 600_000,
     );
     return data.choices?.[0]?.message?.content ?? '';
   }

@@ -37,6 +37,7 @@ OCR first.
 | `--audience` | `primary`, `secondary` (default) or `university` |
 | `--language` | The language to write in. Default: English |
 | `--start` | The page to do first |
+| `--at-once` | Pages done at the same time. Default: 4, or 1 for a model on your computer |
 | `--out` | Saves one web page that works offline, with large text and no scripts |
 
 ## Use it in your own app
@@ -73,6 +74,8 @@ Two parts are yours to swap:
 - Other languages are passed to the model, but nobody has checked their quality yet.
 - The number check cannot tell whether an explanation is right. A teacher should read a page before
   a class relies on it.
+- We ran it with Gemma 3 on a laptop. It worked, but each page took minutes, and the model once added a
+  detail that was not on the page.
 - With a hosted model, the page's text is sent to that provider. Do not send a child's personal
   details. A model on your own computer keeps the page there.
 

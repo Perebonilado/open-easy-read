@@ -43,3 +43,14 @@ test('an error from the server never repeats the page', async () => {
     assert.ok(!page?.error?.includes('secret'));
   });
 });
+
+test('gives up when the server takes longer than the limit', async () => {
+  const server = createServer(() => {});
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const baseUrl = `http://127.0.0.1:${(server.address() as AddressInfo).port}/v1`;
+  const model = new OpenAICompatibleModel({ baseUrl, model: 'slow', timeoutMs: 50 });
+  const [page] = await new EasyRead({ model, maxAttempts: 1 }).simplify('d', ['a page']);
+  server.closeAllConnections();
+  server.close();
+  assert.equal(page?.status, 'failed');
+});
